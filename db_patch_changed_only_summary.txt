@@ -1,0 +1,13 @@
+Schema changes:
+  New tables: notifications
+  Changed tables: admins, jobs, migrations, questionnaires, questionnaire_answers, questionnaire_questions, users
+
+Data changes:
+  admins: inserts=1, updates=0, deletes=0
+  jobs: inserts=116, updates=0, deletes=0
+  migrations: inserts=1, updates=0, deletes=0
+  questionnaire_answers: inserts=112, updates=0, deletes=0
+  questionnaire_questions: inserts=0, updates=36, deletes=0
+  questionnaires: inserts=11, updates=0, deletes=0
+  sessions: inserts=1, updates=0, deletes=36
+  users: inserts=1, updates=0, deletes=0

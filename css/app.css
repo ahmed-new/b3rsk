@@ -1,0 +1,402 @@
+/* =========================================================
+   B3rsk Brand System (Green + White) - Final Admin-Friendly
+   ========================================================= */
+
+:root{
+  --brand-green: #5A936B;
+  --brand-green-dark: #437858;
+  --accent-green: #00C389;
+
+  --background-white: #FFFFFF;
+  --background-soft: #F6F8F7;
+
+  --text-dark: #0F172A;
+  --text-muted: #64748B;
+
+  --border: #E5E7EB;
+
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  --focus-ring: 0 0 0 4px rgba(0, 195, 137, 0.18);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{ margin:0; padding:0; }
+
+body{
+  font-family: "Cairo", sans-serif;
+  background: var(--background-white);
+  color: var(--text-dark);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.navbar{
+  background: var(--brand-green);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+
+  padding: 14px 24px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color:#fff;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.logo img{
+  max-height: 48px;
+  width:auto;
+  display:block;
+}
+
+.navbar a{
+  color:#fff;
+  text-decoration:none;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background .2s ease, color .2s ease;
+}
+
+.navbar a:hover{ background: rgba(255,255,255,.14); }
+.navbar a:focus{ box-shadow: var(--focus-ring); outline:none; }
+
+/* Footer */
+.footer{
+  background: var(--brand-green);
+  color:#fff;
+  padding: 14px 24px;
+  text-align:center;
+  margin-top: 24px;
+  font-size: .95rem;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.12);
+}
+
+/* Buttons (Public) */
+.button-primary{
+  background: var(--brand-green);
+  border: 1px solid transparent;
+  color:#fff;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  cursor:pointer;
+  font-weight: 900;
+  transition: background .2s ease, transform .1s ease, box-shadow .2s ease;
+}
+
+.button-primary:hover{ background: var(--brand-green-dark); }
+.button-primary:active{ transform: translateY(1px); }
+.button-primary:focus{ outline:none; box-shadow: var(--focus-ring); }
+
+.button-outline{
+  background:#fff;
+  border: 1px solid var(--border);
+  color: var(--brand-green-dark);
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  cursor:pointer;
+  font-weight: 900;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.button-outline:hover{
+  background: rgba(90,147,107,.08);
+  border-color: rgba(0,195,137,.4);
+}
+
+.button-outline:focus{ outline:none; box-shadow: var(--focus-ring); }
+
+/* Focus (Global) */
+a:focus, button:focus, input:focus, select:focus, textarea:focus{
+  outline:none;
+  box-shadow: var(--focus-ring);
+  border-radius: 10px;
+}
+
+/* Layout helper */
+.main-content{ padding-top: 90px; }
+
+/* =========================================================
+   ✅ ADMIN FIXES: Users filters + actions
+   ========================================================= */
+
+/* ✅ Force filters to be horizontal even if old CSS makes inputs 100% */
+.admin-filters{
+  display:flex !important;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-bottom: 14px;
+}
+
+/* force inputs/select not full width */
+.admin-filters input,
+.admin-filters select{
+  width:auto !important;
+  display:inline-flex !important;
+}
+
+.admin-filters .filter{
+  flex: 1 1 240px;
+  min-width: 220px;
+}
+
+.admin-filters .filter-btn{
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+/* make admin-input inside filters consistent */
+.admin-filters .admin-input{
+  height: 44px;
+  min-width: 220px;
+}
+
+/* mobile full width */
+@media (max-width: 576px){
+  .admin-filters .filter{
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+  .admin-filters .admin-input{
+    min-width: 100%;
+  }
+}
+
+/* actions column layout (edit/delete side-by-side + select below) */
+.user-actions-cell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.user-actions-top{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.user-actions-bottom{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin:0;
+}
+
+.user-am-select{
+  height:40px;
+  padding: 6px 10px;
+  width: 190px;
+  max-width: 100%;
+}
+
+/* square icon buttons */
+.btn.btn-icon{
+  width:40px;
+  height:40px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* =========================================
+   ADMIN DASHBOARD UI SYSTEM
+   ========================================= */
+
+/* Content container */
+.content{
+  padding:90px 32px 40px;
+}
+
+/* =======================
+   CARDS
+   ======================= */
+
+.card,
+.panel,
+.section-box{
+  background:#fff;
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  padding:24px;
+}
+
+/* Dashboard stat cards */
+
+.stat-card{
+  background:linear-gradient(135deg,var(--brand-green),var(--accent-green));
+  color:#fff;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 10px 26px rgba(0,0,0,.15);
+}
+
+.stat-card .number{
+  font-size:32px;
+  font-weight:900;
+}
+
+.stat-card .label{
+  opacity:.9;
+  font-size:14px;
+}
+
+/* =======================
+   TABLES
+   ======================= */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+thead th{
+  background:#F8FAFC;
+  padding:14px;
+  font-weight:900;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+tbody td{
+  padding:14px;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+tbody tr:hover{
+  background:#F6F8F7;
+}
+
+/* =======================
+   STATUS BADGES
+   ======================= */
+
+.badge{
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.badge-success{
+  background:#22c55e;
+  color:#fff;
+}
+
+.badge-warning{
+  background:#f59e0b;
+  color:#fff;
+}
+
+.badge-danger{
+  background:#ef4444;
+  color:#fff;
+}
+
+/* =======================
+   BUTTONS
+   ======================= */
+
+.btn{
+  padding:8px 14px;
+  border-radius:10px;
+  font-weight:800;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.btn-primary{
+  background:var(--brand-green);
+  color:#fff;
+}
+
+.btn-primary:hover{
+  background:var(--brand-green-dark);
+}
+
+.btn-danger{
+  background:#ef4444;
+  color:#fff;
+}
+
+.btn-warning{
+  background:#f59e0b;
+  color:#fff;
+}
+
+/* =======================
+   PAGINATION
+   ======================= */
+
+.pagination{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+
+.pagination a{
+  padding:6px 10px;
+  border-radius:8px;
+  background:#fff;
+  border:1px solid var(--border);
+  text-decoration:none;
+  color:var(--text-dark);
+}
+
+.pagination a:hover{
+  background:var(--background-soft);
+}
+
+/* =======================
+   NOTIFICATIONS
+   ======================= */
+
+.notification-item{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+}
+
+.notification-item .time{
+  font-size:12px;
+  color:var(--text-muted);
+}
+
+/* =======================
+   SIDEBAR ACTIVE
+   ======================= */
+
+.sidebar a.active{
+  background:rgba(0,195,137,.18);
+  border-left:4px solid var(--accent-green);
+}

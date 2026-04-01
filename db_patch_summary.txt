@@ -1,0 +1,18 @@
+Missing in source (create): 1
+notifications
+
+Extra in source (drop): 0
+
+Rebuild tables (schema changed): 8
+admins
+jobs
+migrations
+notifications
+questionnaire_answers
+questionnaire_questions
+questionnaires
+users
+
+Data refresh tables (schema same, data differs): 2
+role_has_permissions
+sessions
